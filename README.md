@@ -9,6 +9,31 @@ you like, such as "Flashlight" or whatever suits your mood.  FSM also means
 interfaces.  It is like a flowchart turned into executable code.
 
 
+## Fork changes
+
+This fork tracks ToyKeeper's Anduril and adds an optional floor-to-ceiling
+auto tint mode (`USE_AUTO_TINT_CEILING`, off by default upstream).
+
+With it enabled, auto tint goes from the ramp floor (100% of the first
+channel) to the ramp ceiling (100% of the other channel), instead of across
+the whole 1-150 range.  Above the ceiling the tint stays put, so turbo only
+changes brightness.  It follows whichever ramp is active (smooth, stepped,
+or Simple UI), and any floor or ceiling changes made in ramp config.
+Reversing the direction works the same as before.
+
+Supported lights: hank-emisar-2ch (0135), hank-noctigon-kr4-2ch (0215),
+hank-noctigon-m44 (0143), hank-emisar-d4k-3ch (0151), sofirn-blf-lt1 (0621),
+sofirn-blf-lt1-t1616 (0622), sofirn-lt1s-pro (0623).
+
+To enable it in your own build, add this to the light's `anduril.h`:
+
+    #define USE_AUTO_TINT_CEILING
+    //#define AUTO_TINT_BOOST 7  // optional extra power toward the ceiling, in 1/64ths
+
+Prebuilt hex files with it enabled are in [`builds/`](builds/).  Do a
+factory reset after flashing.
+
+
 ## Using Anduril
 
 Anduril has many features, but the only things a person *really* needs to know
