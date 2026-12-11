@@ -85,6 +85,11 @@ Hardware-specific changes:
     easiest to reflash.
 
 
+  - &hank-emisar-2ch: Changed auto tint to blend from the ramp floor to the
+    ceiling, and hold the ceiling's tint above that, so going to turbo
+    doesn't change the tint.  Added AUTO_TINT_BOOST to keep the ceiling
+    about as bright as before.  (0135)
+
 # 2026-10-26
 
 Mostly just new models, and hardware-specific fixes.  Also some internal

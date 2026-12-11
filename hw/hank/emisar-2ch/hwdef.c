@@ -124,13 +124,47 @@ void set_level_blend(uint8_t level) {
     set_pwms(ch1_pwm, ch2_pwm, top);
 }
 
+// extra power near the ceiling in auto mode, in 1/64ths
+#ifndef AUTO_TINT_BOOST
+#define AUTO_TINT_BOOST 7
+#endif
+
+// blend goes from floor to ceiling, and stays put above the ceiling
+uint8_t calc_auto_blend(uint8_t level,
+                        PWM_DATATYPE *brightness, PWM_DATATYPE top) {
+    uint8_t which = cfg.ramp_style;
+    #ifdef USE_SIMPLE_UI
+    if (cfg.simple_ui_active) which = 2;
+    #endif
+    uint8_t lo = cfg.ramp_floors[which];
+    uint8_t hi = cfg.ramp_ceils[which];
+    uint8_t lvl = level + 1;
+    uint8_t blend = 255;
+
+    if (lvl <= lo) blend = 0;
+    else if ((lvl < hi) && (hi > lo))
+        blend = 255 * (uint16_t)(lvl - lo) / (hi - lo);
+
+    #if AUTO_TINT_BOOST > 0
+    PWM_DATATYPE2 extra = (PWM_DATATYPE2)(*brightness) * AUTO_TINT_BOOST / 64
+                        * blend / 255;
+    if ((lvl > hi) && (hi < RAMP_SIZE))
+        extra = extra * (RAMP_SIZE - lvl) / (RAMP_SIZE - hi);
+    extra += *brightness;
+    if (extra > top) extra = top;
+    *brightness = extra;
+    #endif
+
+    if (cfg.channel_mode_args[channel_mode] & 0b01000000)
+        blend = 255 - blend;
+    return blend;
+}
+
 void set_level_auto(uint8_t level) {
     PWM_DATATYPE ch1_pwm, ch2_pwm;
     PWM_DATATYPE brightness = PWM_GET(pwm1_levels, level);
     PWM_DATATYPE top        = PWM_GET(pwm_tops, level);
-    uint8_t blend           = 255 * (uint16_t)level / RAMP_SIZE;
-    if (cfg.channel_mode_args[channel_mode] & 0b01000000)
-        blend = 255 - blend;
+    uint8_t blend           = calc_auto_blend(level, &brightness, top);
 
     calc_2ch_blend(&ch1_pwm, &ch2_pwm, brightness, top, blend);
 
@@ -181,9 +215,7 @@ bool gradual_tick_auto(uint8_t gt) {
     PWM_DATATYPE ch1_pwm, ch2_pwm;
     PWM_DATATYPE brightness = PWM_GET(pwm1_levels, gt);
     PWM_DATATYPE top        = PWM_GET(pwm_tops, gt);
-    uint8_t blend           = 255 * (uint16_t)gt / RAMP_SIZE;
-    if (cfg.channel_mode_args[channel_mode] & 0b01000000)
-        blend = 255 - blend;
+    uint8_t blend           = calc_auto_blend(gt, &brightness, top);
 
     calc_2ch_blend(&ch1_pwm, &ch2_pwm, brightness, top, blend);
 
