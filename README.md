@@ -30,8 +30,9 @@ To enable it in your own build, add this to the light's `anduril.h`:
     #define USE_AUTO_TINT_CEILING
     //#define AUTO_TINT_BOOST 7  // optional extra power toward the ceiling, in 1/64ths
 
-Prebuilt hex files with it enabled are in [`builds/`](builds/).  Do a
-factory reset after flashing.
+Prebuilt hex files with it enabled are in [`builds/`](builds/), for all of
+the above except sofirn-blf-lt1 (0621), which doesn't fit in 8 KB with the
+compiler used here.  Do a factory reset after flashing.
 
 
 ## Using Anduril
