@@ -11,7 +11,8 @@ interfaces.  It is like a flowchart turned into executable code.
 
 ## Fork changes
 
-This fork tracks ToyKeeper's Anduril and adds an optional floor-to-ceiling
+This fork tracks ToyKeeper's Anduril (currently based on the official
+r2026-12-11 release) and adds an optional floor-to-ceiling
 auto tint mode (`USE_AUTO_TINT_CEILING`, off by default upstream).
 
 With it enabled, auto tint goes from the ramp floor (100% of the first
@@ -33,6 +34,9 @@ To enable it in your own build, add this to the light's `anduril.h`:
 Prebuilt hex files with it enabled are in [`builds/`](builds/), for all of
 the above except sofirn-blf-lt1 (0621), which doesn't fit in 8 KB with the
 compiler used here.  Do a factory reset after flashing.
+
+The files in `builds/` are still the 2026-12-10 builds from the previous
+base (ToyKeeper's trunk of 2026-12-07); they will be rebuilt on r2026-12-11.
 
 
 ## Using Anduril

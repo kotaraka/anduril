@@ -11,6 +11,20 @@ items should use one of these formats:
   - Documented
   - &brand-model: Hardware-specific change (NNNN, NNNN, ...)
 
+# kotaraka fork (based on r2026-12-11)
+
+Changes in this fork on top of the official r2026-12-11 release.
+
+  - Added USE_AUTO_TINT_CEILING (off by default).  When enabled, auto tint
+    goes from the ramp floor to the ramp ceiling instead of across the whole
+    ramp, and holds its tint above the ceiling, so going to turbo doesn't
+    change the tint.  It follows whichever ramp is active, and any floor or
+    ceiling changes in ramp config.  AUTO_TINT_BOOST optionally adds power
+    toward the ceiling.  Supported on &hank-emisar-2ch,
+    &hank-noctigon-kr4-2ch, &hank-noctigon-m44, &hank-emisar-d4k-3ch,
+    &sofirn-blf-lt1, &sofirn-blf-lt1-t1616, &sofirn-lt1s-pro.
+    (0135, 0215, 0143, 0151, 0621, 0622, 0623)
+
 # 2026-12-11
 
 A couple new lights added, some older lights improved, easier process for
@@ -83,17 +97,6 @@ Hardware-specific changes:
     &lumintop-fw3a, &lumintop-fw3a-219, &lumintop-fw3a-nofet,
     &mateminco-mf01-mini.  Tested on mf01-mini and rot66g2, since they're the
     easiest to reflash.
-
-
-  - Added USE_AUTO_TINT_CEILING (off by default).  When enabled, auto tint
-    goes from the ramp floor to the ramp ceiling instead of across the whole
-    ramp, and holds its tint above the ceiling, so going to turbo doesn't
-    change the tint.  It follows whichever ramp is active, and any floor or
-    ceiling changes in ramp config.  AUTO_TINT_BOOST optionally adds power
-    toward the ceiling.  Supported on &hank-emisar-2ch,
-    &hank-noctigon-kr4-2ch, &hank-noctigon-m44, &hank-emisar-d4k-3ch,
-    &sofirn-blf-lt1, &sofirn-blf-lt1-t1616, &sofirn-lt1s-pro.
-    (0135, 0215, 0143, 0151, 0621, 0622, 0623)
 
 # 2026-10-26
 
