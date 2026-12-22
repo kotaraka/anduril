@@ -32,11 +32,15 @@ To enable it in your own build, add this to the light's `anduril.h`:
     //#define AUTO_TINT_BOOST 7  // optional extra power toward the ceiling, in 1/64ths
 
 Prebuilt hex files with it enabled are in [`builds/`](builds/), for all of
-the above except sofirn-blf-lt1 (0621), which doesn't fit in 8 KB with the
-compiler used here.  Do a factory reset after flashing.
+the above except sofirn-blf-lt1 (0621), which is 26 bytes too big for 8 KB with
+auto tint ceiling enabled.  Do a factory reset after flashing.
 
-The files in `builds/` are still the 2026-12-10 builds from the previous
-base (ToyKeeper's trunk of 2026-12-07); they will be rebuilt on r2026-12-11.
+The files in `builds/` are built from this fork on r2026-12-11 and report
+version `NNNN.2026-12-11`.  They were made with the same toolchain as the
+official release (gcc-avr 14 and avr-libc 2.2 from Ubuntu 26.04, with the
+Microchip ATtiny DFP 3.1.260 for attiny1634/attiny85 and 3.4.278 for
+attiny1616); built from unmodified r2026-12-11 code, that toolchain gives
+hex files identical to ToyKeeper's official ones for all seven lights.
 
 
 ## Using Anduril
