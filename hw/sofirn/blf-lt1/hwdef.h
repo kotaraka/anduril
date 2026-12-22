@@ -116,3 +116,13 @@ inline void hwdef_setup() {
 
 #define LAYOUT_DEFINED
 
+
+// floor-to-ceiling auto tint needs ~46 bytes, and this build is ~20 bytes
+// short of the 8 KB limit, so it drops bike flasher (least useful on a lantern).
+// This is here, not in anduril.h, so it applies wherever the light's anduril.h
+// defines USE_AUTO_TINT_CEILING.  Note: this changes the settings layout.
+#ifdef USE_AUTO_TINT_CEILING
+#undef USE_BIKE_FLASHER_MODE
+#undef DEFAULT_STROBE_CHANNELS
+#define DEFAULT_STROBE_CHANNELS  CM_BOTH,CM_BOTH,CM_AUTO,CM_AUTO
+#endif

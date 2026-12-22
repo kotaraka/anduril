@@ -32,8 +32,13 @@ To enable it in your own build, add this to the light's `anduril.h`:
     //#define AUTO_TINT_BOOST 7  // optional extra power toward the ceiling, in 1/64ths
 
 Prebuilt hex files with it enabled are in [`builds/`](builds/), for all of
-the above except sofirn-blf-lt1 (0621), which is 26 bytes too big for 8 KB with
-auto tint ceiling enabled.  Do a factory reset after flashing.
+the above.  Do a factory reset after flashing.
+
+sofirn-blf-lt1 (0621, attiny85) is too full to fit auto tint ceiling as it
+is, so with `USE_AUTO_TINT_CEILING` its build drops bike flasher (see its
+`hwdef.h`).  That removes one setting and one strobe-channel byte, so its
+settings layout differs from the official 0621 build: tools that edit
+settings by the official r2026-12-11 map will not match it.
 
 The files in `builds/` are built from this fork on r2026-12-11 and report
 version `NNNN.2026-12-11`.  They were made with the same toolchain as the

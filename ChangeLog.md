@@ -25,6 +25,9 @@ Changes in this fork on top of the official r2026-12-11 release.
     &sofirn-blf-lt1, &sofirn-blf-lt1-t1616, &sofirn-lt1s-pro.
     (0135, 0215, 0143, 0151, 0621, 0622, 0623)
 
+  - &sofirn-blf-lt1: with USE_AUTO_TINT_CEILING, bike flasher is removed to
+    fit in 8 KB.  (0621)
+
 # 2026-12-11
 
 A couple new lights added, some older lights improved, easier process for
