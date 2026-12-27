@@ -37,6 +37,11 @@ Changes in this fork on top of the official r2026-12-11 release.
   - &hank-noctigon-kr4-nofet: can go between ramp levels in candle mode, with
     USE_GENTLE_CANDLE.  (0212, 0125)
 
+  - &hank-lume-x1, &hank-lume-x1-32w: with USE_GENTLE_CANDLE, can go between
+    ramp levels in candle mode, and the flicker stays out of the firefly
+    levels (1 to 5).  Its lowest setting is a little brighter because of that.
+    (0281, 0282)
+
 # 2026-12-11
 
 A couple new lights added, some older lights improved, easier process for

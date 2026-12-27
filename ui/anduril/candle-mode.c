@@ -100,6 +100,14 @@ uint8_t candle_mode_state(Event event, uint16_t arg) {
                                           + CANDLE_FLICKER_MEAN) << 8)
                             + (((int16_t)add - CANDLE_FLICKER_MEAN)
                                * (int16_t)scale);
+        #ifdef CANDLE_MIN_LEVEL
+        // if the flicker would dip into those levels, shift all of it up
+        uint16_t lowest = ((uint16_t)(candle_mode_brightness
+                                      + CANDLE_FLICKER_MEAN) << 8)
+                        - (CANDLE_FLICKER_MEAN * scale);
+        if (lowest < (CANDLE_MIN_LEVEL << 8))
+            brightness += (CANDLE_MIN_LEVEL << 8) - lowest;
+        #endif
         #else
         uint16_t brightness = candle_mode_brightness + add;
         #endif

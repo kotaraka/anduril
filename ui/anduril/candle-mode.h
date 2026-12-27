@@ -33,6 +33,9 @@
 #ifndef CANDLE_RAMP_ZERO
 #define CANDLE_RAMP_ZERO 31
 #endif
+// CANDLE_MIN_LEVEL (optional, default none): lowest ramp level to use,
+// for lights where the levels below it are spaced much farther apart than
+// the rest, like a separate firefly / moon "gear"
 #endif
 
 uint8_t candle_mode_state(Event event, uint16_t arg);

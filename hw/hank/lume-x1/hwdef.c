@@ -9,6 +9,13 @@
 
 uint8_t is_boost_currently_on = 0;  // for turn-on delay during first turn on
 
+#ifdef USE_GENTLE_CANDLE
+// allow candle mode to go between ramp levels,
+// because at low levels each step is a pretty big change
+#define USE_LEVEL_FRACTION
+uint8_t level_fraction = 0;  // 0 to 255, in 1/256ths of a ramp level
+#endif
+
 void set_level_zero();
 
 void set_level_udr(uint8_t level);
@@ -61,11 +68,29 @@ void set_level_zero() {
 // UDR for set_level, which sets the led brightness based on ramp tables.
 // single set of LEDs, regulated boost at all levels
 void set_level_udr(uint8_t level) {
+    #ifdef USE_LEVEL_FRACTION
+    static uint8_t prev_fraction = 0;
+    if ((level == actual_level - 1) && (level_fraction == prev_fraction))
+        return;  //  no-op
+    prev_fraction = level_fraction;
+    #else
     if (level == actual_level - 1) return;  //  no-op
+    #endif
 
     // get the ramp data
     PWM1_DATATYPE dac_lvl  = PWM1_GET(level) << 6;  // dac register is left-aligned
     PWM2_DATATYPE dac_vref = PWM2_GET(level);
+
+    #ifdef USE_LEVEL_FRACTION
+    // go part of the way to the next ramp level,
+    // unless that's in another gear or uses another Vref
+    if (level_fraction && (level < (RAMP_SIZE-1))) {
+        PWM1_DATATYPE dac_next = PWM1_GET(level + 1) << 6;
+        if ((dac_next > dac_lvl) && (PWM2_GET(level + 1) == dac_vref))
+            dac_lvl += (((uint32_t)(dac_next - dac_lvl) * level_fraction) >> 8)
+                     & 0xffc0;  // 10-bit DAC, the lowest 6 bits must stay 0
+    }
+    #endif
 
     if (! is_boost_currently_on) {
         // regulator is not on, enable regulator and add boot-up delay

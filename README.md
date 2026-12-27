@@ -53,10 +53,17 @@ this to the light's `anduril.h`:
     //#define CANDLE_GENTLENESS 128  // 0: original, 128: half-way, 256: fully
     //#define CANDLE_STEADY_LEVEL 60  // no change from this level up
 
-On hank-noctigon-kr4-nofet (0212) and hank-emisar-d1v2-nofet (0125) it also
-goes between ramp steps, to keep the low levels smooth.  There is a prebuilt
-hex for 0212 in [`builds/`](builds/), with the same settings layout as the
-official build.
+On hank-noctigon-kr4-nofet (0212), hank-emisar-d1v2-nofet (0125),
+hank-lume-x1 (0281) and hank-lume-x1-32w (0282) it also goes between ramp
+steps, to keep the low levels smooth.  On 0281 and 0282 the flicker also stays
+out of the firefly levels (1 to 5), because those are spaced much farther
+apart; that makes the dimmest candle a little brighter.  There are prebuilt
+hex files for 0212, 0281 and 0282 in [`builds/`](builds/), with the same
+settings layout as the official builds.
+
+Two optional settings adapt it to a light's ramp: `CANDLE_RAMP_ZERO` (how far
+below level 0 the ramp's curve would reach zero light) and `CANDLE_MIN_LEVEL`
+(lowest ramp level the flicker may use).
 
 The files in `builds/` are built from this fork on r2026-12-11 and report
 version `NNNN.2026-12-11`.  They were made with the same toolchain as the
@@ -64,6 +71,10 @@ official release (gcc-avr 14 and avr-libc 2.2 from Ubuntu 26.04, with the
 Microchip ATtiny DFP 3.1.260 for attiny1634/attiny85 and 3.4.278 for
 attiny1616); built from unmodified r2026-12-11 code, that toolchain gives
 hex files identical to ToyKeeper's official ones for all of these lights.
+For avr32dd20 (0281, 0282), use the Microchip AVR-Dx DFP 2.8.343 as usual.
+The files here were made without it, using avr-libc plus the same EEPROM write
+routine as in the official builds, which also gives identical files from
+unmodified code.
 
 
 ## Using Anduril

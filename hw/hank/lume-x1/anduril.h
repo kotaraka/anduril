@@ -123,6 +123,11 @@
 
 // smoother candle mode with bigger oscillations
 #define CANDLE_AMPLITUDE 30  // default 25
+// only used by USE_GENTLE_CANDLE:
+// where the medium gear's curve would reach zero
+#define CANDLE_RAMP_ZERO 15
+// don't flicker into the firefly gear, its levels are about 2X apart or more
+#define CANDLE_MIN_LEVEL LED_PATH2_PIN_LEVEL_MIN
 
 // avr32dd20 has enough space to smooth out voltage readings
 #define USE_VOLTAGE_LOWPASS
