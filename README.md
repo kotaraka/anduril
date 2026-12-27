@@ -40,12 +40,28 @@ is, so with `USE_AUTO_TINT_CEILING` its build drops bike flasher (see its
 settings layout differs from the official 0621 build: tools that edit
 settings by the official r2026-12-11 map will not match it.
 
+It also adds an optional gentler candle mode (`USE_GENTLE_CANDLE`, off by
+default).  Candle mode adds its flicker in ramp steps, and near the floor each
+step is a much bigger change in light, so the flicker looks stronger and faster
+there.  With this enabled, the flicker below level 60 is scaled to keep the same
+relative change in light as at level 60; from there up, nothing changes.  The
+timing, randomness and average brightness stay the same.  To enable it, add
+this to the light's `anduril.h`:
+
+    #define USE_GENTLE_CANDLE
+    //#define CANDLE_STEADY_LEVEL 60  // higher: even calmer at low levels
+
+On hank-noctigon-kr4-nofet (0212) and hank-emisar-d1v2-nofet (0125) it also
+goes between ramp steps, to keep the low levels smooth.  There is a prebuilt
+hex for 0212 in [`builds/`](builds/), with the same settings layout as the
+official build.  So far it's only tested in simulation.
+
 The files in `builds/` are built from this fork on r2026-12-11 and report
 version `NNNN.2026-12-11`.  They were made with the same toolchain as the
 official release (gcc-avr 14 and avr-libc 2.2 from Ubuntu 26.04, with the
 Microchip ATtiny DFP 3.1.260 for attiny1634/attiny85 and 3.4.278 for
 attiny1616); built from unmodified r2026-12-11 code, that toolchain gives
-hex files identical to ToyKeeper's official ones for all seven lights.
+hex files identical to ToyKeeper's official ones for all of these lights.
 
 
 ## Using Anduril

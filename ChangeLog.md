@@ -28,6 +28,13 @@ Changes in this fork on top of the official r2026-12-11 release.
   - &sofirn-blf-lt1: with USE_AUTO_TINT_CEILING, bike flasher is removed to
     fit in 8 KB.  (0621)
 
+  - Added USE_GENTLE_CANDLE (off by default).  When enabled, candle mode's
+    flicker stays equally gentle all the way down to the floor, instead of
+    getting stronger at low levels.  Unchanged from CANDLE_STEADY_LEVEL (60) up.
+
+  - &hank-noctigon-kr4-nofet: can go between ramp levels in candle mode, with
+    USE_GENTLE_CANDLE.  (0212, 0125)
+
 # 2026-12-11
 
 A couple new lights added, some older lights improved, easier process for

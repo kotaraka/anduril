@@ -5,6 +5,13 @@
 
 #include "fsm/chan-rgbaux.c"
 
+#ifdef USE_GENTLE_CANDLE
+// this driver can go between ramp levels:
+// set_level(x) with level_fraction=128 is halfway between x and x+1
+#define USE_LEVEL_FRACTION
+uint8_t level_fraction = 0;
+#endif
+
 void set_level_zero();
 
 void set_level_main(uint8_t level);
@@ -34,6 +41,19 @@ void set_level_main(uint8_t level) {
     PWM_DATATYPE ch1_pwm = PWM_GET(pwm1_levels, level);
     // pulse frequency modulation, a.k.a. dynamic PWM
     uint16_t top = PWM_GET16(pwm_tops, level);
+
+    #ifdef USE_LEVEL_FRACTION
+    // go part of the way to the next ramp level, by raising the PWM frequency
+    // (same pulse width, shorter period)
+    if (level_fraction && ch1_pwm && (level < (RAMP_SIZE-1))) {
+        // period where this pulse width gives the next level's duty cycle
+        uint16_t next_top = (uint32_t)PWM_GET16(pwm_tops, level + 1)
+                          * (uint8_t)ch1_pwm
+                          / (uint8_t)PWM_GET(pwm1_levels, level + 1);
+        if (next_top < top)
+            top -= ((uint32_t)(top - next_top) * level_fraction) >> 8;
+    }
+    #endif
 
     CH1_PWM = ch1_pwm;
     CH2_PWM = 0;

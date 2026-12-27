@@ -88,18 +88,47 @@ uint8_t candle_mode_state(Event event, uint16_t arg) {
         add = ((triangle_wave(candle_wave1) * candle_wave1_depth) >> 8)
             + ((triangle_wave(candle_wave2) * candle_wave2_depth) >> 8)
             + ((triangle_wave(candle_wave3) * candle_wave3_depth) >> 8);
+        #ifdef USE_GENTLE_CANDLE
+        // scale the flicker down at low levels (in 1/256ths of a ramp step)
+        uint16_t scale = 256;
+        if (candle_mode_brightness < CANDLE_STEADY_LEVEL)
+            scale = ((uint16_t)(candle_mode_brightness
+                                + CANDLE_FLICKER_MEAN + CANDLE_RAMP_ZERO) << 8)
+                  / (CANDLE_STEADY_LEVEL
+                     + CANDLE_FLICKER_MEAN + CANDLE_RAMP_ZERO);
+        uint16_t brightness = ((uint16_t)(candle_mode_brightness
+                                          + CANDLE_FLICKER_MEAN) << 8)
+                            + (((int16_t)add - CANDLE_FLICKER_MEAN)
+                               * (int16_t)scale);
+        #else
         uint16_t brightness = candle_mode_brightness + add;
+        #endif
 
         // self-timer dims the light during the final minute
         #ifdef USE_SUNSET_TIMER
         if (1 == sunset_timer) {
-            brightness = brightness
+            brightness =
+                         #ifdef USE_GENTLE_CANDLE
+                         (uint32_t)
+                         #endif
+                         brightness
                          * ((TICKS_PER_MINUTE>>5) - (sunset_ticks>>5))
                          / (TICKS_PER_MINUTE>>5);
         }
         #endif  // ifdef USE_SUNSET_TIMER
 
+        #ifdef USE_GENTLE_CANDLE
+            #ifdef USE_LEVEL_FRACTION
+            // go between ramp steps, because those are too coarse at low levels
+            level_fraction = brightness & 0xff;
+            set_level(brightness >> 8);
+            level_fraction = 0;
+            #else
+            set_level((brightness + 128) >> 8);
+            #endif
+        #else
         set_level(brightness);
+        #endif
 
         // wave1: slow random LFO
         // TODO: make wave slower and more erratic?
