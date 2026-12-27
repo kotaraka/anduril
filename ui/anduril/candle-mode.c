@@ -92,10 +92,10 @@ uint8_t candle_mode_state(Event event, uint16_t arg) {
         // scale the flicker down at low levels (in 1/256ths of a ramp step)
         uint16_t scale = 256;
         if (candle_mode_brightness < CANDLE_STEADY_LEVEL)
-            scale = ((uint16_t)(candle_mode_brightness
-                                + CANDLE_FLICKER_MEAN + CANDLE_RAMP_ZERO) << 8)
-                  / (CANDLE_STEADY_LEVEL
-                     + CANDLE_FLICKER_MEAN + CANDLE_RAMP_ZERO);
+            scale -= (uint16_t)(CANDLE_STEADY_LEVEL - candle_mode_brightness)
+                   * CANDLE_GENTLENESS
+                   / (CANDLE_STEADY_LEVEL
+                      + CANDLE_FLICKER_MEAN + CANDLE_RAMP_ZERO);
         uint16_t brightness = ((uint16_t)(candle_mode_brightness
                                           + CANDLE_FLICKER_MEAN) << 8)
                             + (((int16_t)add - CANDLE_FLICKER_MEAN)

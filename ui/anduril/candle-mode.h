@@ -8,14 +8,20 @@
 #endif
 
 #ifdef USE_GENTLE_CANDLE
-// Keep the flicker equally gentle at low levels.
+// Keep the flicker gentle at low levels.
 // The flicker is added in ramp steps, and near the floor each ramp step is a
 // much bigger change in actual light, so there the same flicker looks a lot
-// stronger and faster.  So below CANDLE_STEADY_LEVEL, scale it down to keep
-// the same relative change in light as at CANDLE_STEADY_LEVEL.  At or above
-// that level, nothing changes.
+// stronger and faster.  So below CANDLE_STEADY_LEVEL, scale it down.
+// At or above that level, nothing changes.
 #ifndef CANDLE_STEADY_LEVEL
 #define CANDLE_STEADY_LEVEL 60
+#endif
+// how much to scale it down:
+//   0: not at all, same as without USE_GENTLE_CANDLE
+//   128: half-way
+//   256: fully, for the same relative change in light at all low levels
+#ifndef CANDLE_GENTLENESS
+#define CANDLE_GENTLENESS 128
 #endif
 // average of the 3 waves combined, in ramp steps; scaling happens around this,
 // to keep the average brightness the same

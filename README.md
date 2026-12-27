@@ -43,18 +43,20 @@ settings by the official r2026-12-11 map will not match it.
 It also adds an optional gentler candle mode (`USE_GENTLE_CANDLE`, off by
 default).  Candle mode adds its flicker in ramp steps, and near the floor each
 step is a much bigger change in light, so the flicker looks stronger and faster
-there.  With this enabled, the flicker below level 60 is scaled to keep the same
-relative change in light as at level 60; from there up, nothing changes.  The
-timing, randomness and average brightness stay the same.  To enable it, add
+there.  With this enabled, the flicker below level 60 is scaled down, by default
+half-way between the original and the same relative change in light as at level
+60; from there up, nothing changes.  The timing, randomness and average
+brightness stay the same.  To enable it, add
 this to the light's `anduril.h`:
 
     #define USE_GENTLE_CANDLE
-    //#define CANDLE_STEADY_LEVEL 60  // higher: even calmer at low levels
+    //#define CANDLE_GENTLENESS 128  // 0: original, 128: half-way, 256: fully
+    //#define CANDLE_STEADY_LEVEL 60  // no change from this level up
 
 On hank-noctigon-kr4-nofet (0212) and hank-emisar-d1v2-nofet (0125) it also
 goes between ramp steps, to keep the low levels smooth.  There is a prebuilt
 hex for 0212 in [`builds/`](builds/), with the same settings layout as the
-official build.  So far it's only tested in simulation.
+official build.
 
 The files in `builds/` are built from this fork on r2026-12-11 and report
 version `NNNN.2026-12-11`.  They were made with the same toolchain as the
